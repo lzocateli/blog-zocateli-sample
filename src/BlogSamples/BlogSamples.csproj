@@ -17,6 +17,7 @@
     <!-- Projetos independentes aninhados não pertencem ao projeto web agregador. -->
     <Compile Remove="NativeAot/CliExample/**;NativeAot/DecisionLab/**;Packaging/NuGetPublish/Contoso.TextRules/**" />
     <Compile Remove="AsyncParallel/Channels/Demo/**" />
+    <Compile Remove="ApiDesign/ProblemDetails/**" />
   </ItemGroup>
 
   <ItemGroup>
