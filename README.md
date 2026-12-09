@@ -117,6 +117,24 @@ O código completo fica em `src/BlogSamples/GraphQL/`.
 
 ---
 
+## ProblemDetails — Contrato de erros HTTP em Minimal APIs
+
+Artigo: [ProblemDetails em APIs ASP.NET Core: RFC 9457](https://zocate.li/posts/2026/tratamento-erros-api-aspnet-core-problemdetails/).
+
+O projeto independente roda com .NET 10 e estoque em memória, sem iniciar a API agregadora:
+
+```bash
+ASPNETCORE_ENVIRONMENT=Development dotnet run --no-launch-profile \
+  --project src/BlogSamples/ApiDesign/ProblemDetails --urls http://127.0.0.1:5108
+```
+
+Use [Reservas.http](src/BlogSamples/ApiDesign/ProblemDetails/Reservas.http) para verificar
+as respostas `400`, `404`, `409`, `500`, `503` e o `Location` da criação `201`.
+O estoque inicial é de três unidades e volta ao valor original ao reiniciar a API.
+O documento `/openapi/v1.json` e as rotas que simulam falhas só existem em `Development`.
+
+---
+
 ## System.Threading.Channels — Pipeline produtor-consumidor
 
 Artigo: **Channels no .NET: filas, backpressure e cancelamento**, com publicação prevista para **15/11/2026**.

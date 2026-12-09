@@ -1,0 +1,60 @@
+@baseUrl = http://127.0.0.1:5108
+
+### 200: reserva inicial
+GET {{baseUrl}}/reservas/1
+Accept: application/json, application/problem+json
+
+### 400: validação do campo quantidade
+POST {{baseUrl}}/reservas
+Accept: application/problem+json
+Content-Type: application/json
+
+{"quantidade":0}
+
+### 400: JSON inválido, antes da validação
+POST {{baseUrl}}/reservas
+Accept: application/problem+json
+Content-Type: application/json
+
+{"quantidade":
+
+### 404: recurso não encontrado
+GET {{baseUrl}}/reservas/999
+Accept: application/problem+json
+
+### 404: rota não encontrada
+GET {{baseUrl}}/rota-ausente
+Accept: application/problem+json
+
+### 409: quantidade válida, mas superior ao saldo inicial (3)
+POST {{baseUrl}}/reservas
+Accept: application/problem+json
+Content-Type: application/json
+
+{"quantidade":4}
+
+### 503: indisponibilidade simulada (apenas em Development)
+GET {{baseUrl}}/_demo/falhas/estoque
+Accept: application/problem+json
+
+### 500: exceção sem mapeamento (apenas em Development)
+GET {{baseUrl}}/_demo/falhas/inesperada
+Accept: application/problem+json
+
+### 404: rota sem um writer compatível com o Accept enviado
+GET {{baseUrl}}/rota-ausente
+Accept: text/plain
+
+### 404: resultado explícito usa sua própria serialização quando o writer recusa
+GET {{baseUrl}}/reservas/999
+Accept: text/plain
+
+### 201 e Location: criação válida; consome uma unidade do saldo
+POST {{baseUrl}}/reservas
+Accept: application/json, application/problem+json
+Content-Type: application/json
+
+{"quantidade":1}
+
+### OpenAPI (apenas em Development)
+GET {{baseUrl}}/openapi/v1.json
